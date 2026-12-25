@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-ground="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Neck, shoulder and wrist atlas</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#142426">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23142426'/%3E%3Cpath d='M17 7C11 6.600 7 11 7.200 16.200 7.400 21.500 11.400 25.200 16.500 25 21.700 24.800 25.200 20.800 25 15.600 24.800 10.600 21 7.200 15 7.800' fill='none' stroke='%23b9a2ff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.min.js",
+    "three/addons/": "./vendor/"
+  }
+}
+</script>
+<script type="module" src="./src/main.js"></script>
+</head>
+<body>
+<!-- The first words are here so that they show before any script or 3D file has loaded. src/ui fills in the rest. -->
+<div class="app" id="app" data-stage="loading">
+  <main class="stage" id="stage">
+    <canvas class="view" id="view" tabindex="-1"></canvas>
+    <svg class="lines" id="lines" aria-hidden="true"></svg>
+    <div class="labels" id="labels"></div>
+    <div class="start" id="start">
+      <div class="still" id="still"></div>
+      <script>
+      // A still of the opening view stands in until the live model takes its place. Only the plain address opens on that view; any other link
+      // shows its own. tools/poster.mjs makes the stills, one for wide and one for tall screens. src/ui/app.js uncovers them, together with the words that belong to them.
+      (() => {
+        const hash = location.hash.slice(1), still = document.getElementById('still');
+        if (!/^(body=\w+)?$/.test(hash) || !CSS.supports('height', '1cqh')) return;
+        // each still reaches this far, as a share of the square: see .still in style.css. A screen that neither of them fills goes without.
+        const unit = still.offsetHeight, { clientWidth, clientHeight } = still.offsetParent, shape = Object.entries({ tall: [0.7, 0.72], wide: [1.04, 0.66] }).find(([, [w, h]]) => clientWidth <= w * unit && clientHeight <= h * unit)?.[0];
+        if (!shape) return;
+        const image = new Image();
+        image.fetchPriority = 'high'; image.alt = ''; image.className = shape; image.src = `./data/female/opening-${shape}.webp`;
+        image.onerror = () => image.remove();
+        still.append(image);
+      })();
+      </script>
+      <p class="start-words" id="start-words" role="status">Loading the 3D model</p>
+      <div class="start-bar" id="start-bar"><i></i></div>
+      <p class="start-size" id="start-size"></p>
+    </div>
+  </main>
+  <aside class="panel" id="panel" aria-label="Findings">
+    <h1>Neck, shoulder and wrist atlas</h1>
+    <noscript><p>This page needs JavaScript to show the 3D model and the findings. Switch it on in the settings of the browser, then load the page again.</p></noscript>
+  </aside>
+</div>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+ "about": "The stills beside this file, made by tools/poster.mjs",
+ "packs": [
+  "model",
+  "nerves",
+  "arteries",
+  "organs",
+  "muscles",
+  "skin",
+  "neck",
+  "shoulder",
+  "wrist"
+ ],
+ "stamp": "403a8d621ac0f5dd",
+ "position": [
+  -85.587,
+  -19.449,
+  210.343
+ ],
+ "target": [
+  -23.143,
+  -27.775,
+  2.195
+ ]
+}
